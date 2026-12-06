@@ -76,10 +76,9 @@ const STYLES = {
 };
 
 function styleFrame(name, t) {
-  const st = STYLES[name];
-  st.bg(t);
-  jar(150, 1300, 290, { ...st.cat, shine: name === 'lacquer' ? '#D9AE55' : undefined, band: name === 'lacquer' ? '#D9AE55' : undefined }, name === 'lacquer' ? '#3A1F14' : '#6E3B26');
-  cat(470, 1300, 125, { S: st.cat, lookX: .7, lookY: .8 });
+  STYLES[name].bg(t);
+  jar(150, 1300, 290);
+  catR(470, 1300, 125, P_('sit', { lookX: .6, lookY: .8 }));
 }
 
 LOOPS.styles = t => styleFrame(['gouache', 'lacquer', 'crayon'][Math.min(2, Math.floor(t))], t);
