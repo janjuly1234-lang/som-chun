@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ส้มฉุน studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=block">
 <style>
   html, body { margin: 0; background: #1b1820; color: #eee; font: 13px system-ui, sans-serif; }
   main { padding: 12px; display: grid; gap: 8px; justify-items: start; }
@@ -18,14 +19,17 @@
 <body>
 <main>
   <canvas id="out" width="1080" height="1920"></canvas>
-  <div class="bar"><input id="scrub" type="range" min="0" max="45" step="0.0417" value="0"><span id="tt">loading…</span></div>
+  <div class="bar"><input id="scrub" type="range" min="0" max="46" step="0.0417" value="0"><span id="tt">loading…</span></div>
 </main>
 <script src="src/config.js"></script>
 <script src="src/core.js"></script>
 <script src="src/timeline.js"></script>
 <script src="src/cat.js"></script>
+<script src="src/world.js"></script>
+<script src="src/overlay.js"></script>
 <script src="src/scenes/styles.js"></script>
 <script src="src/scenes/modelsheet.js"></script>
+<script src="src/scenes/film.js"></script>
 <script>
   const q = new URLSearchParams(location.search).get('loop'); if (q && LOOPS[q]) window.LOOP = LOOPS[q];
 </script>

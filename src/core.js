@@ -278,7 +278,7 @@ async function setup() {
   paperG = makePaper(); grainC = makeGrain(); glowTex = makeGlowTex(); letG = createGraphics(W, H); letG.pixelDensity(1);
   outC = document.getElementById('out'); outX = outC.getContext('2d');
   await document.fonts.load('100px "Permanent Marker"');
-  await Promise.all(['700 100px "Charm"', 'italic 500 60px "Cormorant Garamond"', '50px "Patrick Hand"'].map(f => document.fonts.load(f, 'ต้นTon')));
+  await Promise.all(['700 100px "Mali"', '600 56px "Mali"'].map(f => document.fonts.load(f, 'ส้มฉุนกับพระจันทร์')));
   window.ready = true;
   if (!location.search.includes('render')) devUI();
 }

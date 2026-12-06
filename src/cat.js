@@ -215,8 +215,9 @@ function jar(x, gy, h, o = {}) {
   for (const [rx, ry] of prof) P.push([rx * w, -ry * h]);
   for (let i = prof.length - 1; i >= 0; i--) P.push([-prof[i][0] * w, -prof[i][1] * h]);
   boilSeed((o.key || 'jar') + 'b'); paint(P, { wash: col, ink: CAT.ink, sw: CAT_SW, curv: .4 });
-  boilSeed((o.key || 'jar') + 'r'); paint(ellPts(0, -h, .29 * w, .05 * h, 18), { wash: o.water ? '#1A2448' : '#2A160E', ink: CAT.ink, sw: CAT_SW * .8 });
-  if (o.moon > 0) { boilSeed((o.key || 'jar') + 'm'); paint(ellPts(.04 * w, -h, .09 * w * o.moon, .028 * h * o.moon, 14), { wash: '#FFF3D2', ink: null }); }
+  const rimY = (.05 + .07 * (o.top || 0)) * h;
+  boilSeed((o.key || 'jar') + 'r'); paint(ellPts(0, -h, .29 * w, rimY, 18), { wash: o.water ? '#1A2448' : '#2A160E', ink: CAT.ink, sw: CAT_SW * .8 });
+  if (o.moon > 0) { boilSeed((o.key || 'jar') + 'm'); paint(ellPts(.04 * w, -h, .1 * w * o.moon, rimY * .45 * o.moon, 14), { wash: '#FFF3D2', ink: null }); if (o.top) glow(.04 * w, -h, 70 * o.moon, '#FFE7A8', .6 * o.moon); }
   boilSeed((o.key || 'jar') + 's'); inkLine([[-.36 * w, -.62 * h], [-.41 * w, -.45 * h], [-.36 * w, -.28 * h]], CAT_SW * 2.4, '#B97A55', 'dry', .5);
   boilSeed((o.key || 'jar') + 'd'); inkLine([[-.47 * w, -.62 * h], [0, -.58 * h], [.47 * w, -.62 * h]], CAT_SW * .7, '#C99560', 'ink', .5);
   pop();
