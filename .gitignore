@@ -2,3 +2,6 @@ node_modules
 out/frames
 out/check
 *.tmp
+out/video_noaudio.mp4
+out/*.zip
+out/*.log
